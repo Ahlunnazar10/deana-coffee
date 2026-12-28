@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -10,12 +10,12 @@ import { products } from "../lib/data";
 import { cn, btn } from "./ui";
 
 const schema = z.object({
-  name: z.string().min(2, "Nama minimal 2 karakter"),
-  email: z.string().email("Email tidak valid"),
-  company: z.string().min(2, "Nama perusahaan wajib diisi"),
-  product: z.string().min(1, "Pilih produk"),
-  volume: z.string().min(1, "Pilih volume"),
-  message: z.string().min(10, "Tulis minimal 10 karakter"),
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+  company: z.string().min(2, "Company name is required"),
+  product: z.string().min(1, "Please select a product"),
+  volume: z.string().min(1, "Please select a volume"),
+  message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -23,9 +23,9 @@ type FormData = z.infer<typeof schema>;
 const volumes = ["< 100 kg", "100–500 kg", "1 MT", "5 MT", "10+ MT"];
 
 const steps = [
-  { label: "Data Klien", keys: ["name", "email", "company"] },
-  { label: "Kebutuhan", keys: ["product", "volume"] },
-  { label: "Pesan", keys: ["message"] },
+  { label: "Client Details", keys: ["name", "email", "company"] },
+  { label: "Requirements", keys: ["product", "volume"] },
+  { label: "Message", keys: ["message"] },
 ];
 
 export default function InquiryForm({
@@ -93,10 +93,10 @@ export default function InquiryForm({
     return (
       <div className="rounded-3xl border border-sage/30 bg-cream p-10 text-center">
         <CheckCircle2 className="mx-auto mb-4 h-14 w-14 text-sage" />
-        <h3 className="font-display text-2xl">Inquiry Terkirim</h3>
+        <h3 className="font-display text-2xl">Inquiry Submitted</h3>
         <p className="mt-2 text-sm text-muted">
-          Terima kasih. Tim sales Deana akan menghubungi Anda dalam 1×24 jam
-          kerja.
+          Thank you. The Deana sales team will contact you within one business
+          day.
         </p>
       </div>
     );
@@ -113,25 +113,25 @@ export default function InquiryForm({
     switch (k) {
       case "name":
         return (
-          <Field label="Nama Lengkap" error={err}>
-            <input {...register("name")} className={inputCls(err)} placeholder="Nama Anda" />
+          <Field label="Full Name" error={err}>
+            <input {...register("name")} className={inputCls(err)} placeholder="Your name" />
           </Field>
         );
       case "email":
         return (
           <Field label="Email" error={err}>
-            <input {...register("email")} type="email" className={inputCls(err)} placeholder="nama@perusahaan.com" />
+            <input {...register("email")} type="email" className={inputCls(err)} placeholder="name@company.com" />
           </Field>
         );
       case "company":
         return (
-          <Field label="Nama Perusahaan *" error={err}>
-            <input {...register("company")} className={inputCls(err)} placeholder="PT / Co. Anda" />
+          <Field label="Company Name *" error={err}>
+            <input {...register("company")} className={inputCls(err)} placeholder="Your company (PT / Co.)" />
           </Field>
         );
       case "product":
         return (
-          <Field label="Produk yang diminati" error={err}>
+          <Field label="Product of Interest" error={err}>
             <select {...register("product")} className={inputCls(err)}>
               {products.map((p) => (
                 <option key={p.slug}>{p.name}</option>
@@ -141,7 +141,7 @@ export default function InquiryForm({
         );
       case "volume":
         return (
-          <Field label="Estimasi Volume" error={err}>
+          <Field label="Estimated Volume" error={err}>
             <select {...register("volume")} className={inputCls(err)}>
               {volumes.map((v) => (
                 <option key={v}>{v}</option>
@@ -151,8 +151,8 @@ export default function InquiryForm({
         );
       case "message":
         return (
-          <Field label="Pesan / Keterangan" error={err}>
-            <textarea {...register("message")} rows={4} className={inputCls(err)} placeholder="Kebutuhan, target negara tujuan, timing pengiriman…" />
+          <Field label="Message / Additional Details" error={err}>
+            <textarea {...register("message")} rows={4} className={inputCls(err)} placeholder="Your requirements, destination country, delivery timeline…" />
           </Field>
         );
       default:
@@ -194,7 +194,9 @@ export default function InquiryForm({
       </div>
 
       <div className="flex flex-col gap-4">
-        {stepKeys.map((k) => renderField(k))}
+        {stepKeys.map((k) => (
+          <Fragment key={k}>{renderField(k)}</Fragment>
+        ))}
       </div>
 
       <div className="mt-8 flex items-center justify-between">
@@ -204,17 +206,17 @@ export default function InquiryForm({
             onClick={() => setStep((s) => s - 1)}
             className={btn.ghost}
           >
-            <ChevronLeft className="h-4 w-4" /> Kembali
+            <ChevronLeft className="h-4 w-4" /> Back
           </button>
         ) : (
           <span />
         )}
         <button type="submit" className={btn.primary}>
           {step === steps.length - 1 ? (
-            "Kirim Inquiry"
+            "Submit Inquiry"
           ) : (
             <>
-              Lanjut <ChevronRight className="h-4 w-4" />
+              Continue <ChevronRight className="h-4 w-4" />
             </>
           )}
         </button>

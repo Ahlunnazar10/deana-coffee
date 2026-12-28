@@ -1,33 +1,27 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { Search } from "lucide-react";
 import { blogPosts } from "../../lib/data";
-import { PageHeader } from "../../components/ui";
-import BlogCard from "../../components/blog-card";
 import BlogFilter from "../../components/blog-filter";
+import { BlogParallaxWrapper } from "../../components/blog-parallax-wrapper";
 
 export const metadata: Metadata = {
-  title: "Jurnal",
+  title: "Journal",
   description:
-    "Tinjauan pasar, teknik roasting, dan cerita petani dari dunia kopi spesialti Indonesia.",
+    "Market insights, roasting techniques, and farmer stories from the world of Indonesian specialty coffee.",
 };
 
 const categories = [
-  "Semua",
+  "All",
   ...Array.from(new Set(blogPosts.map((p) => p.category))),
 ];
 
 export default function BlogPage() {
   return (
-    <>
-      <PageHeader
-        eyebrow="Jurnal"
-        title="Cerita dari pasar & kebun"
-        sub="Analisa market, panduan roasting, dan kisah langsung dari petani yang bekerja sama dengan kami."
-      />
-      <div className="mx-auto max-w-7xl px-6 py-12">
-        <BlogFilter categories={categories} />
+    <BlogParallaxWrapper>
+      <div className="pt-18">
+        <div className="mx-auto max-w-7xl px-6 py-12">
+          <BlogFilter categories={categories} />
+        </div>
       </div>
-    </>
+    </BlogParallaxWrapper>
   );
 }

@@ -15,13 +15,13 @@ export default function BlogFilter({
   const pathname = usePathname();
   const router = useRouter();
   const [active, setActive] = useState(
-    () => (typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("category") ?? "Semua" : "Semua")
+    () => (typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("category") ?? "All" : "All")
   );
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
     return blogPosts.filter((p) => {
-      const catOk = active === "Semua" || p.category === active;
+      const catOk = active === "All" || p.category === active;
       const q = query.trim().toLowerCase();
       const qOk =
         !q ||
@@ -33,7 +33,7 @@ export default function BlogFilter({
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    if (active !== "Semua") url.searchParams.set("category", active);
+    if (active !== "All") url.searchParams.set("category", active);
     else url.searchParams.delete("category");
     router.replace(url.pathname + url.search, { scroll: false });
   }, [active, router]);
@@ -62,7 +62,7 @@ export default function BlogFilter({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari artikel…"
+            placeholder="Search articles…"
             className="w-full rounded-full border border-cream-deep bg-background py-2.5 pr-4 pl-10 text-sm outline-none transition-colors focus:border-sage"
           />
         </div>
@@ -70,7 +70,7 @@ export default function BlogFilter({
 
       {filtered.length === 0 ? (
         <p className="py-20 text-center text-muted">
-          Tidak ada artikel yang cocok.
+          No matching articles found.
         </p>
       ) : (
         <div className="grid gap-6 md:grid-cols-3">

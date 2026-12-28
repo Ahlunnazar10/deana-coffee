@@ -11,6 +11,23 @@ import type {
 
 export const WHATSAPP_NUMBER = "6282136844579";
 
+export const COMPANY_INFO = {
+	name: "PT Deana Coffee Indonesia",
+	address:
+		"Jl. Bupara IV, Kp. Bumi Palasari Raya, No, B7, Palasari, Cibiru, Bandung 40615, Jawa Barat, Indonesia",
+	phone: "+62 821-3684-4579",
+	email: "info@deanacoffee.id",
+	mapsEmbed:
+		"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3584.274884546697!2d107.71534247454072!3d-6.9201424677309635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68dcd5ea093ce9%3A0x28f291f8fd08adc5!2sJl.%20Bupara%20IV%2C%20Palasari%2C%20Kec.%20Cibiru%2C%20Kota%20Bandung%2C%20Jawa%20Barat%2040615!5e1!3m2!1sid!2sid!4v1798035772439!5m2!1sid!2sid",
+	socials: {
+		instagram: "https://instagram.com/deanacoffee",
+		tiktok: "https://tiktok.com/@deanacoffee",
+		facebook: "https://facebook.com/deanacoffee",
+		linkedin: "https://linkedin.com/company/deana-coffee",
+		youtube: "https://youtube.com/@deanacoffee",
+	},
+};
+
 const pexels = (id: number, w = 1200) =>
 	`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
@@ -20,16 +37,23 @@ export const products: Product[] = [
 		slug: "java-preanger",
 		category: "Arabica",
 		origin: "Priangan, West Java",
-		priceUsdPerKg: 14.5,
 		description:
 			"Indonesia's most legendary Arabica, sourced from the Priangan (Preanger) region of West Java — renowned for its unique and elegant flavor. Each batch is carefully processed to ensure the highest standards of quality, delivering a rich and authentic coffee experience.",
+		originStory:
+			"On the slopes of the Priangan mountains in West Java, coffee has been grown since the Dutch colonial era of the 18th century. This region — once known as 'Preanger' — was among the first Arabica coffee hubs in Asia. The Typica variety planted here has adapted perfectly to the fertile volcanic soil and humid tropical climate, producing a complex flavor profile: floral, bright citrus, and a silky body.\n\nWe partner directly with 14 smallholder cooperatives at 1,200–1,500 masl, most of whom are third- and fourth-generation coffee farmers. Each harvest is selectively picked at peak ripeness (full red), then processed using traditional semi-wash or full-wash methods passed down through generations.\n\nTraceable from farm to container: every lot we ship can be traced back to its cooperative — and even to the specific plot where the beans were grown. We believe transparency is the foundation of long-term B2B trust.",
 		specifications: [
 			{ key: "Origin", value: "Priangan (Preanger), West Java" },
 			{ key: "Process", value: "Semi-wash | Full-wash | Natural" },
 			{ key: "Variety", value: "Typica | Sigararutang | S795" },
 			{ key: "Screen Size", value: "15–18" },
 			{ key: "Altitude", value: "1,200–1,500 msl" },
+			{ key: "Defect Rate", value: "< 11 per 300g (Grade 1)" },
+			{ key: "Moisture Content", value: "11–12%" },
+			{ key: "Water Activity", value: "0.55–0.65 aw" },
+			{ key: "Cupping Score", value: "83–87 (SCA)" },
 			{ key: "MOQ", value: "100 kg" },
+			{ key: "Packaging", value: "GrainPro bags, 60 kg jute sacks" },
+			{ key: "Shipping Terms", value: "FOB Tanjung Priok | CIF available" },
 		],
 		images: [pexels(4157763), pexels(4129105)],
 		videoUrl: "https://www.youtube.com/embed/14QY7jZ7Y3w",
@@ -40,16 +64,27 @@ export const products: Product[] = [
 		slug: "wild-luwak",
 		category: "Arabica",
 		origin: "Aceh Gayo, Sumatra",
-		priceUsdPerKg: 10.2,
 		description:
 			"High-quality wild Luwak coffee from Sumatra, ethically harvested from natural forests without harming animals. Exceptional taste and aroma, rich and distinctive, with strict quality control. Our farmers are government-trained and certified to process wild Luwak coffee.",
+		originStory:
+			"Wild Luwak coffee from the forests of Aceh Gayo is one of the rarest coffees in the world — not because of mass production, but because its natural process cannot be forced. Wild Asian palm civets (Paradoxurus hermaphroditus) select only the best ripe red cherries, consume them, and excrete beans that have been enzymatically fermented in their digestive tract. This unique fermentation transforms the bean's flavor profile: reducing acidity, adding complexity, and creating an exceptionally smooth body.\n\nWe work with 6 government-certified farmer groups in the Gayo highlands (1,100–1,400 masl), specially trained to collect wild civet droppings from the forest without disturbing the habitat. No civets are caged or force-fed — we harvest only what they leave behind naturally. Once collected, the beans are washed repeatedly, sun-dried, and sorted with rigorous standards.\n\nEach batch is accompanied by a certificate of authenticity and an independent laboratory report. Volume is limited: we can supply only 500–800 kg per year, depending on the season and forest conditions.",
 		specifications: [
 			{ key: "Origin", value: "Aceh Gayo, Sumatra" },
-			{ key: "Process", value: "Wild Luwak Natural" },
+			{ key: "Process", value: "Wild Luwak Natural (enzymatic fermentation)" },
 			{ key: "Variety", value: "Wild Luwak Arabica" },
 			{ key: "Screen Size", value: "15+" },
 			{ key: "Altitude", value: "1,100–1,400 msl" },
-			{ key: "MOQ", value: "100 kg" },
+			{ key: "Defect Rate", value: "< 8 per 300g (Grade 1)" },
+			{ key: "Moisture Content", value: "10–11%" },
+			{ key: "Water Activity", value: "0.50–0.60 aw" },
+			{ key: "Cupping Score", value: "85–89 (SCA)" },
+			{
+				key: "Ethical Certification",
+				value: "Wild-harvested, no caged civets",
+			},
+			{ key: "MOQ", value: "5 kg (sample) | 50 kg (commercial)" },
+			{ key: "Packaging", value: "Vacuum-sealed, 5 kg bags" },
+			{ key: "Shipping Terms", value: "FOB Banda Aceh | CIF available" },
 		],
 		images: [pexels(4109740), pexels(38523136)],
 		videoUrl: "https://www.youtube.com/embed/14QY7jZ7Y3w",
@@ -60,16 +95,26 @@ export const products: Product[] = [
 		slug: "gayo",
 		category: "Arabica",
 		origin: "Aceh Gayo, Sumatra",
-		priceUsdPerKg: 9.8,
 		description:
 			"Premium Arabica from Aceh Gayo, Sumatra — a fine region known for its unique flavor profile. Grown by certified, well-trained farmers. Each batch is carefully processed to deliver a rich and authentic coffee experience.",
+		originStory:
+			"The Gayo highlands of Aceh are among Indonesia's finest Arabica-producing regions. Located at 1,200–1,600 masl with mineral-rich volcanic soil, the area creates ideal conditions for the Ateng variety (a local Catimor) that has adapted over decades. The signature Gayo flavor profile: earthy, herbal, thick body, with a long spicy finish — characteristics highly sought after by European and North American roasters.\n\nWe partner with the Baitul Qiradh Baburrayyan Cooperative and 3 other cooperatives managing more than 400 hectares of farmland around Lake Laut Tawar. Our farmers practice agroforestry: coffee is grown under the shade of pine and coral trees, maintaining ecosystem balance while improving bean quality. Processes we offer: semi-wash (wet-hulled / Giling Basah — the signature Sumatran method), full-wash, and natural.\n\nEvery lot is strictly controlled through multiple layers of mechanical and manual sorting. We also offer joint cupping sessions for buyers who want to verify the profile before committing to a full container order.",
 		specifications: [
 			{ key: "Origin", value: "Aceh Gayo, Sumatra" },
-			{ key: "Process", value: "Semi-wash | Full-wash | Natural" },
-			{ key: "Variety", value: "Ateng" },
+			{
+				key: "Process",
+				value: "Semi-wash (Giling Basah) | Full-wash | Natural",
+			},
+			{ key: "Variety", value: "Ateng (Catimor)" },
 			{ key: "Screen Size", value: "15–17" },
 			{ key: "Altitude", value: "1,200–1,600 msl" },
+			{ key: "Defect Rate", value: "< 11 per 300g (Grade 1)" },
+			{ key: "Moisture Content", value: "11.5–12.5%" },
+			{ key: "Water Activity", value: "0.55–0.65 aw" },
+			{ key: "Cupping Score", value: "82–86 (SCA)" },
 			{ key: "MOQ", value: "300 kg" },
+			{ key: "Packaging", value: "GrainPro bags, 60 kg jute sacks" },
+			{ key: "Shipping Terms", value: "FOB Banda Aceh | CIF available" },
 		],
 		images: [pexels(38412662), pexels(3680132)],
 		videoUrl: "https://www.youtube.com/embed/14QY7jZ7Y3w",
@@ -79,16 +124,23 @@ export const products: Product[] = [
 		slug: "temanggung",
 		category: "Robusta",
 		origin: "Temanggung, Central Java",
-		priceUsdPerKg: 3.4,
 		description:
 			"Robusta coffee from Temanggung, Central Java, cultivated in fertile volcanic highlands. Sourced directly from local farmers and processed using the natural method to preserve origin character while maintaining consistency and reliability in every batch.",
+		originStory:
+			"Temanggung in Central Java is renowned as one of Indonesia's centers for high-quality Robusta. Unlike lowland Robusta, which often carries a harsh bitter taste, Temanggung Robusta is grown at 800–1,000 masl — high enough to produce a smoother bean with relatively lower caffeine and a creamy body favored by espresso-blend roasters and premium instant coffee producers.\n\nWe work directly with 9 farmer groups managing a combined 180 hectares of Robusta farms. Our process is natural (dry process): cherries are sun-dried with the fruit intact until moisture content reaches 11–12%, then hulled and sorted. This method preserves natural sweetness and reduces the bitterness often associated with lower-grade Robusta.\n\nOur Robusta is well suited for espresso blends (20–40% ratio), cold brew, and premium instant products. We offer high batch-to-batch consistency because all lots come from the same geographic region and are processed at a central facility we supervise.",
 		specifications: [
 			{ key: "Origin", value: "Temanggung, Central Java" },
-			{ key: "Process", value: "Natural" },
-			{ key: "Variety", value: "Robusta" },
+			{ key: "Process", value: "Natural (dry process)" },
+			{ key: "Variety", value: "Robusta BP-358" },
 			{ key: "Screen Size", value: "15–16" },
 			{ key: "Altitude", value: "800–1,000 msl" },
-			{ key: "MOQ", value: "1 MT" },
+			{ key: "Defect Rate", value: "< 15 per 300g (Grade 1 Robusta)" },
+			{ key: "Moisture Content", value: "11–12%" },
+			{ key: "Water Activity", value: "0.60–0.70 aw" },
+			{ key: "Caffeine Content", value: "2.0–2.4% (typical Robusta range)" },
+			{ key: "MOQ", value: "1 MT (metric ton)" },
+			{ key: "Packaging", value: "Jute sacks, 60 kg net" },
+			{ key: "Shipping Terms", value: "FOB Semarang | CIF available" },
 		],
 		images: [pexels(36343666), pexels(35553036)],
 		videoUrl: "https://www.youtube.com/embed/14QY7jZ7Y3w",
@@ -97,48 +149,48 @@ export const products: Product[] = [
 
 export const blogPosts: BlogPost[] = [
 	{
-		title: "Tinjauan Pasar Kopi 2026: Tren Harga Spesialti Global",
+		title: "2026 Coffee Market Review: Global Specialty Price Trends",
 		slug: "tinjauan-pasar-2026",
-		category: "Tinjauan Pasar",
+		category: "Market Review",
 		author: "Deana Research",
 		publishedAt: "2026-09-12",
-		content: `<p>Sekitar 14 bulan terakhir, harga arabika global mencatat penguatan 32 persen. Kebutuhan roaster Eropa terhadap biji dari Asia Tenggara meningkat tajam, terutama varietas dari Preanger dan Gayo.</p><h2>Dampak bagi eksportir</h2><p>Ekspor biji hijau Indonesia harus lebih transparan soal spesifikasi: screen size, kadar air, dan proses pascapanen. Buyer internasional makin menuntut sertifikasi traceability.</p><blockquote>Roastery di Kopenhagen kini menyebut Gayo sebagai "the next Sumatra" dalam brief purchasing 2026 mereka.</blockquote><p>Kami merekomendasikan buyer membangun long-term agreement dengan koperasi untuk mengamankan pasokan pada musim panen Q1.</p>`,
+		content: `<p>Over the past 14 months, global Arabica prices have strengthened by 32 percent. European roasters' demand for beans from Southeast Asia has risen sharply, especially varieties from Preanger and Gayo.</p><h2>Impact on exporters</h2><p>Indonesian green bean exports must be more transparent about specifications: screen size, moisture content, and post-harvest processing. International buyers increasingly demand traceability certification.</p><blockquote>A Copenhagen roastery now calls Gayo "the next Sumatra" in their 2026 purchasing brief.</blockquote><p>We recommend buyers establish long-term agreements with cooperatives to secure supply for the Q1 harvest season.</p>`,
 		coverImage: pexels(35229818, 800),
 	},
 	{
-		title: "Teknik Roasting untuk Biji Gayo: Mengangkat Aroma Herbal",
+		title: "Roasting Techniques for Gayo Beans: Elevating the Herbal Aroma",
 		slug: "roasting-gayo",
-		category: "Teknik Roasting",
+		category: "Roasting Techniques",
 		author: "Deana Research",
 		publishedAt: "2026-07-04",
-		content: `<p>Biji Gayo yang diproses wet-hulled punya struktur sel berbeda dari arabika washed Latin Amerika. Panas awal (first crack) perlu dikejar lebih lambat.</p><h2>Profil rekomendasi</h2><ul><li>Congee phase: 96 °C, 4 menit, airflow penuh</li><li>Develop: 1:30–2:00 ratio develop</li><li>Drop di 10% Agtron warna medium</li></ul><p>Hasilnya: body tebal, finish rempah, dan aroma pala khas region Aceh.</p>`,
+		content: `<p>Wet-hulled Gayo beans have a different cellular structure from washed Latin American Arabica. The early heat toward first crack needs to be pursued more slowly.</p><h2>Recommended profile</h2><ul><li>Drying phase: 96 °C, 4 minutes, full airflow</li><li>Development: 1:30–2:00 development ratio</li><li>Drop at a medium Agtron color, around 10 points lighter</li></ul><p>The result: a thick body, spicy finish, and the nutmeg aroma characteristic of the Aceh region.</p>`,
 		coverImage: pexels(34977389, 800),
 	},
 	{
-		title: "Cerita Petani Preanger: Generasi Ketiga Menjaga Lereng Gunung",
+		title: "Preanger Farmer Stories: A Third Generation Guarding the Mountainside",
 		slug: "cerita-petani-preanger",
-		category: "Cerita Petani",
-		author: "Tim Field Deana",
+		category: "Farmer Stories",
+		author: "Deana Field Team",
 		publishedAt: "2026-05-20",
-		content: `<p>Ibu Yuni (58) memulai kerja di kebun keluarganya di usia 12. Kini ia memimpin koperasi 140 petani di lereng Preanger.</p><blockquote>"Kopi bukan cuma komoditas, kopi itu identitas. Kalau anak saya tidak mau lanjut, siapa yang akan menjaga tanah ini?"</blockquote><p>Program traceability yang kami jalankan bersama koperasi memastikan setiap karung dapat dilacak ke kebun asalnya — dan petani menerima premium harga yang layak.</p>`,
+		content: `<p>Mrs. Yuni (58) began working on her family's farm at the age of 12. Today she leads a cooperative of 140 farmers on the Preanger slopes.</p><blockquote>"Coffee is not just a commodity — coffee is identity. If my children don't want to continue, who will look after this land?"</blockquote><p>The traceability program we run with the cooperative ensures every sack can be traced back to its farm of origin — and farmers receive a fair price premium.</p>`,
 		coverImage: pexels(34258683, 800),
 	},
 	{
-		title: "Luwak Liar vs Budidaya: Mengapa Kami Hanya Pilih Liar",
+		title: "Wild vs Farmed Luwak: Why We Choose Only Wild",
 		slug: "luwak-liar-vs-budidaya",
-		category: "Cerita Petani",
-		author: "Tim Field Deana",
+		category: "Farmer Stories",
+		author: "Deana Field Team",
 		publishedAt: "2026-03-08",
-		content: `<p>Proses luwak liar berbeda sepenuhnya dari yang dibudidayakan. Kami hanya bekerja sama dengan komunitas pemburu di Sumatra yang mengikuti protokol etis: tidak menangkap, hanya mengambil.</p><p>Kadar kafein rendah dan karakter smoky khas hanya muncul dari proses fermentasi alami di perut luwak liar — hasil yang sulit direplikasi di kandang.</p>`,
+		content: `<p>The wild luwak process is entirely different from the farmed one. We work only with Sumatran foraging communities that follow ethical protocols: never capturing, only collecting.</p><p>The lower caffeine content and distinctive smoky character emerge only from the natural fermentation inside a wild civet's digestive tract — a result that is difficult to replicate in captivity.</p>`,
 		coverImage: pexels(33015766, 800),
 	},
 	{
-		title: "Mengapa Robusta Temanggung Layak Masuk Blending Espresso",
+		title: "Why Temanggung Robusta Belongs in Your Espresso Blend",
 		slug: "robusta-temanggung-blending",
-		category: "Teknik Roasting",
+		category: "Roasting Techniques",
 		author: "Deana Research",
 		publishedAt: "2026-01-15",
-		content: `<p>Robusta bukan musuh. Dipakai dengan rasio yang tepat, Pandelewo dari Temanggung memberikan crema tebal dan rasa cokelat pekat yang dicari chain cafe.</p><h2>Rasio uji yang terbukti</h2><p>70% arabika Gayo + 30% robusta Temanggung, dipanggang medium-dark — hasil espresso balance: manis, body, dan sedikit kepedasan manis.</p>`,
+		content: `<p>Robusta is not the enemy. Used at the right ratio, Temanggung Robusta delivers the thick crema and rich chocolate flavor that café chains look for.</p><h2>Proven test ratios</h2><p>70% Gayo Arabica + 30% Temanggung Robusta, roasted medium-dark — a balanced espresso: sweet, full-bodied, with a hint of sweet spice.</p>`,
 		coverImage: pexels(31890552, 800),
 	},
 ];
@@ -150,7 +202,7 @@ export const testimonials: Testimonial[] = [
 		country: "Sweden",
 		role: "Head of Procurement",
 		quote:
-			"Gayo dari Deana adalah backbone menu signature kami. Konsisten, traceable, dan tim mereka cepat merespons setiap RFQ.",
+			"Deana's Gayo is the backbone of our signature menu. Consistent, traceable, and their team responds quickly to every RFQ.",
 		logo: "https://ui-avatars.com/api/?name=Nordic+Roasters&background=586a57&color=fff&size=64",
 	},
 	{
@@ -159,7 +211,7 @@ export const testimonials: Testimonial[] = [
 		country: "Japan",
 		role: "Founder",
 		quote:
-			"Wild Luwak-nya adalah satu-satunya yang bisa kami temukan dengan standar etis. Kemitraan terbaik yang pernah kami bangun di Asia Tenggara.",
+			"Their Wild Luwak is the only one we could find that meets ethical standards. The best partnership we have ever built in Southeast Asia.",
 		logo: "https://ui-avatars.com/api/?name=Kyoto+Coffee+Lab&background=586a57&color=fff&size=64",
 	},
 	{
@@ -168,7 +220,7 @@ export const testimonials: Testimonial[] = [
 		country: "Nigeria",
 		role: "Supply Director",
 		quote:
-			"Volume 5 MT per bulan sudah berjalan 8 bulan tanpa gangguan logistik. Deana adalah partner yang bisa diandalkan.",
+			"Our 5 MT per month volume has been running for 8 months without any logistics disruption. Deana is a partner we can rely on.",
 		logo: "https://ui-avatars.com/api/?name=BrewWorks&background=586a57&color=fff&size=64",
 	},
 ];

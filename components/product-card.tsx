@@ -58,13 +58,7 @@ export default function ProductCard({
 					</div>
 
 					<div className="mt-3 flex items-center justify-between border-t border-cream-deep pt-2">
-						<div>
-							<p className="text-lg font-bold text-sage">
-								${product.priceUsdPerKg.toFixed(2)}
-								<span className="text-xs font-normal text-muted">/kg</span>
-							</p>
-							<p className="text-[11px] text-muted">FOB Indonesia</p>
-						</div>
+						<p className="text-[11px] text-muted">FOB Indonesia</p>
 						<span className="flex items-center gap-1 text-sm font-medium text-sage opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
 							View Details <ArrowRight className="h-4 w-4" />
 						</span>

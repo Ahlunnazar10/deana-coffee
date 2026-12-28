@@ -8,75 +8,75 @@ import { btn } from "./ui";
 const slides = [
 	{
 		id: 1,
-		tagline: "PT Deana Kaia Nusantara · Indonesian Specialty Coffee Exporter",
+		tagline: "PT Deana Kaia Nusantara · Indonesian Specialty Coffee Supplier",
 		headline: [
 			{ text: "Indonesian Specialty" },
-			{ text: "Green Coffee Beans", emphasis: true },
+			{ text: "Coffee Beans Supplier", emphasis: true },
 		],
 		description:
-			"Direct from smallholder farmers in West Java and Aceh Gayo. Micro-lots and consistent single-origin lots with SCA scores 84+.",
-		cta1: { label: "Order Green Samples", href: "/inquiry" },
-		cta2: { label: "View Current Offer List", href: "/products" },
+			"Single-origin Arabica from West Java, Aceh Gayo, and Robusta from Temanggung, sourced with local farmers for international roasters and importers.",
+		cta1: { label: "Request Samples", href: "/inquiry" },
+		cta2: { label: "View Our Coffees", href: "/products" },
 		badges: [
-			{ icon: "📋", text: "NIB Licensed" },
-			{ icon: "☕", text: "SCA 84+" },
-			{ icon: "🤝", text: "Direct Trade" },
-			{ icon: "📦", text: "Free Samples" },
+			{ text: "NIB Registered" },
+			{ text: "Single Origin" },
+			{ text: "Farmer Partnerships" },
+			{ text: "Samples Available" },
 		],
 		stats: [
-			{ value: "4", label: "Origins" },
-			{ value: "100%", label: "Traceable" },
-			{ value: "NIB", label: "Legal" },
+			{ value: "3", label: "Origins" },
+			{ value: "4", label: "Coffee Selections" },
+			{ value: "5", label: "Processing Methods" },
 		],
 		bgImage:
 			"https://images.pexels.com/photos/38412662/pexels-photo-38412662.jpeg?auto=compress&cs=tinysrgb&w=1920",
 	},
 	{
 		id: 2,
-		tagline: "Quality · Responsibility · Traceability · Partnership · Pride",
+		tagline: "Specialty · Traceable · Consistent",
 		headline: [
-			{ text: "From Farm Gate" },
+			{ text: "From Our Farms" },
 			{ text: "to Your Roastery", emphasis: true },
 		],
 		description:
-			"Controlled fermentation, in-house cupping, GrainPro-packaged — every shipment ships with full traceability documentation.",
-		cta1: { label: "Our Coffee", href: "/products" },
-		cta2: { label: "Export & Quality", href: "#export" },
+			"Our coffee beans are sourced from partner farms across our growing regions, with careful processing and clear origin information for every offer.",
+		cta1: { label: "Explore Our Coffee", href: "/products" },
+		cta2: { label: "How We Work", href: "/about" },
 		badges: [
-			{ icon: "🌿", text: "Sustainable" },
-			{ icon: "📊", text: "QC Strict" },
-			{ icon: "🔍", text: "Traceable" },
-			{ icon: "🚢", text: "FOB / CIF" },
+			{ text: "Responsible Sourcing" },
+			{ text: "Quality Control" },
+			{ text: "Origin Traceability" },
+			{ text: "Incoterms 2020" },
 		],
 		stats: [
-			{ value: "4", label: "Varieties" },
-			{ value: "100%", label: "Traceable" },
-			{ value: "4", label: "Processing Methods" },
+			{ value: "140+", label: "Farmers" },
+			{ value: "3", label: "Indonesian Regions" },
+			{ value: "8 MT", label: "Monthly Cap" },
 		],
 		bgImage:
 			"https://images.pexels.com/photos/4157763/pexels-photo-4157763.jpeg?auto=compress&cs=tinysrgb&w=1920",
 	},
 	{
 		id: 3,
-		tagline: "Your Long-Term Indonesian Coffee Partner",
+		tagline: "Sample First · Order with Confidence",
 		headline: [
-			{ text: "Trusted Partner" },
-			{ text: "for Roasters", emphasis: true },
+			{ text: "Taste the Origin" },
+			{ text: "Before You Commit", emphasis: true },
 		],
 		description:
-			"From 5 bag LCL samples to 18-ton FCL containers. Ready to ship with all documentation handled.",
-		cta1: { label: "Request Samples", href: "/inquiry" },
-		cta2: { label: "About Us", href: "#about" },
+			"Cup our Indonesian green coffee in your own lab. Request samples from Java, Aceh Gayo or Temanggung, then decide on your order.",
+		cta1: { label: "Request Your Sample", href: "/inquiry" },
+		cta2: { label: "Browse Origins", href: "/products" },
 		badges: [
-			{ icon: "✅", text: "Specialty Grade" },
-			{ icon: "📜", text: "NIB Licensed" },
-			{ icon: "🌱", text: "Sustainable" },
-			{ icon: "💯", text: "Consistent" },
+			{ text: "Green Bean Samples" },
+			{ text: "Cup It Yourself" },
+			{ text: "Origin Details" },
+			{ text: "Direct Communication" },
 		],
 		stats: [
-			{ value: "3+", label: "Years" },
-			{ value: "24/7", label: "Support" },
-			{ value: "100%", label: "Commitment" },
+			{ value: "4", label: "Product Sample Options" },
+			{ value: "Arabica", label: "& Robusta" },
+			{ value: "Free Sampling", label: "Terms and conditions apply" },
 		],
 		bgImage:
 			"https://images.pexels.com/photos/3680132/pexels-photo-3680132.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -159,8 +159,7 @@ export default function HeroSlider() {
 								key={b.text}
 								className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-3 backdrop-blur-sm"
 							>
-								<span className="text-xs">{b.icon}</span>
-								<span className="text-[11px] font-medium text-white/90">
+								<span className="text-[11px] font-bold text-white/90">
 									{b.text}
 								</span>
 							</div>

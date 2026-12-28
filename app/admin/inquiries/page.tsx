@@ -21,7 +21,7 @@ export default function AdminInquiries() {
       : inquiries.filter((i) => i.status === filter);
 
   function exportCsv() {
-    const header = "id,perusahaan,email,produk,volume,status,dibuat,catatan_admin\n";
+    const header = "id,company,email,product,volume,status,created,admin_notes\n";
     const rows = inquiries
       .map((i) =>
         [
@@ -48,9 +48,9 @@ export default function AdminInquiries() {
   return (
     <div>
       <PageHeader
-        eyebrow="Manajemen Inquiry"
-        title="Inbox Lead"
-        sub="Perbarui status, tambahkan catatan internal, atau export ke CSV."
+        eyebrow="Inquiry Management"
+        title="Lead Inbox"
+        sub="Update status, add internal notes, or export to CSV."
       />
       <div className="mx-auto max-w-6xl px-6 py-12">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -83,7 +83,7 @@ export default function AdminInquiries() {
         <div className="flex flex-col gap-3">
           {list.length === 0 ? (
             <p className="py-16 text-center text-muted">
-              Tidak ada inquiry dengan status “{filter}”.
+              No inquiries with status “{filter}”.
             </p>
           ) : (
             list.map((i) => (
@@ -115,7 +115,7 @@ export default function AdminInquiries() {
                   <div className="border-t border-cream-deep p-5">
                     <div className="mb-5 grid gap-4 sm:grid-cols-2">
                       <div>
-                        <p className="mb-1 text-xs font-bold text-muted uppercase">Kontak</p>
+                        <p className="mb-1 text-xs font-bold text-muted uppercase">Contact</p>
                         <p className="text-sm">{i.guestName}</p>
                         <a
                           href={`mailto:${i.guestEmail}`}
@@ -125,7 +125,7 @@ export default function AdminInquiries() {
                         </a>
                       </div>
                       <div>
-                        <p className="mb-1 text-xs font-bold text-muted uppercase">Pesan</p>
+                        <p className="mb-1 text-xs font-bold text-muted uppercase">Message</p>
                         <p className="text-sm leading-relaxed text-muted">
                           {i.message}
                         </p>
@@ -134,7 +134,7 @@ export default function AdminInquiries() {
 
                     <div className="mb-5">
                       <p className="mb-2 text-xs font-bold text-muted uppercase">
-                        Catatan internal
+                        Internal notes
                       </p>
                       <textarea
                         rows={2}
@@ -143,16 +143,16 @@ export default function AdminInquiries() {
                           setNotes((prev) => ({ ...prev, [i.id]: e.target.value }))
                         }
                         className="w-full rounded-xl border border-cream-deep px-4 py-3 text-sm outline-none focus:border-sage"
-                        placeholder="Catatan hanya terlihat oleh tim admin…"
+                        placeholder="Notes are only visible to the admin team…"
                       />
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3">
                       {(
                         [
-                          ["new", "Tandai New"],
-                          ["reviewed", "Tandai Reviewed"],
-                          ["closed", "Tandai Closed"],
+                          ["new", "Mark as New"],
+                          ["reviewed", "Mark as Reviewed"],
+                          ["closed", "Mark as Closed"],
                         ] as const
                       )
                         .filter(([s]) => s !== i.status)

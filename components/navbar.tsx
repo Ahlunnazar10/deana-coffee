@@ -9,8 +9,7 @@ import { cn } from "./ui";
 const links = [
 	{ label: "Home", href: "/" },
 	{ label: "Our Coffee", href: "/products" },
-	{ label: "About Us", href: "#about" },
-	{ label: "Export & Quality", href: "#export" },
+	{ label: "About Us", href: "/about" },
 	{ label: "Coffee News", href: "/blog" },
 	{ label: "Contact Us", href: "/inquiry" },
 ];
@@ -30,24 +29,17 @@ export default function Navbar() {
 	}, []);
 
 	const isHomePage = transparentPages.includes(pathname);
-	// "dark" = dark bg (sage-dark) → white text
-	// "light" = light bg (white) → dark text
-	// "transparent" = no bg → white text with drop shadow
-	const mode: "dark" | "light" | "transparent" =
-		scrolled || open ? "dark" : isHomePage ? "transparent" : "light";
-
-	const isDark = mode === "dark";
-	const isLight = mode === "light";
+	// home page: transparent at top, sage after scroll
+	// other pages: always sage bg
+	const isSage = scrolled || open || !isHomePage;
 
 	return (
 		<header
 			className={cn(
 				"fixed inset-x-0 top-0 z-50 transition-all duration-300",
-				isDark
+				isSage
 					? "border-b border-sage/20 bg-sage-dark shadow-lg"
-					: isLight
-						? "border-b border-cream-deep bg-background"
-						: "border-b border-transparent bg-transparent",
+					: "border-b border-transparent bg-transparent",
 			)}
 		>
 			<nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6">
@@ -60,39 +52,37 @@ export default function Navbar() {
 				</Link>
 
 				<div className="hidden items-center gap-7 md:flex">
-					{links.map((l) => (
-						<Link
-							key={l.href}
-							href={l.href}
-							className={cn(
-								"text-sm font-medium transition-colors",
-								isDark
-									? pathname === l.href
-										? "text-[#c3c2a6]"
-										: "text-white/80 hover:text-white"
-									: isLight
-										? pathname === l.href
-											? "text-sage"
-											: "text-foreground/70 hover:text-sage"
-										: pathname === l.href
+					{links.map((l) => {
+						const isActive =
+							l.href === "/" ? pathname === l.href : pathname.startsWith(l.href);
+						return (
+							<Link
+								key={l.href}
+								href={l.href}
+								className={cn(
+									"text-sm font-medium transition-colors",
+									isSage
+										? isActive
+											? "text-[#c3c2a6]"
+											: "text-white/80 hover:text-white"
+										: isActive
 											? "text-white"
 											: "text-white/70 hover:text-white",
-							)}
-						>
-							{l.label}
-						</Link>
-					))}
+								)}
+							>
+								{l.label}
+							</Link>
+						);
+					})}
 				</div>
 
 				<div className="hidden items-center gap-3 md:flex">
 					<button
 						className={cn(
 							"inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300",
-							isDark
+							isSage
 								? "border-white/20 text-white hover:border-sage-light hover:text-[#c3c2a6]"
-								: isLight
-									? "border-sage/30 text-sage hover:border-sage hover:bg-sage hover:text-white"
-									: "border-white/40 text-white hover:bg-white hover:text-sage-dark",
+								: "border-white/40 text-white hover:bg-white hover:text-sage-dark",
 						)}
 						aria-label="Switch language"
 					>
@@ -102,10 +92,7 @@ export default function Navbar() {
 				</div>
 
 				<button
-					className={cn(
-						"p-2 transition-colors duration-300 md:hidden",
-						isDark || !isLight ? "text-white" : "text-foreground",
-					)}
+					className="p-2 text-white transition-colors duration-300 md:hidden"
 					onClick={() => setOpen((v) => !v)}
 					aria-label="Menu"
 				>
@@ -117,55 +104,47 @@ export default function Navbar() {
 				<div
 					className={cn(
 						"border-t px-6 py-4 md:hidden transition-colors duration-300",
-						isDark
+						isSage
 							? "border-white/10 bg-sage-dark/95"
-							: isLight
-								? "border-cream-deep bg-background"
-								: "border-white/10 bg-transparent",
+							: "border-white/10 bg-transparent",
 					)}
 				>
 					<div className="flex flex-col gap-1">
-						{links.map((l) => (
-							<Link
-								key={l.href}
-								href={l.href}
-								onClick={() => setOpen(false)}
-								className={cn(
-									"rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-300",
-									isDark
-										? "text-white/80 hover:bg-white/10 hover:text-white"
-										: isLight
-											? "text-foreground/70 hover:bg-cream hover:text-sage"
+						{links.map((l) => {
+							const isActive =
+								l.href === "/" ? pathname === l.href : pathname.startsWith(l.href);
+							return (
+								<Link
+									key={l.href}
+									href={l.href}
+									onClick={() => setOpen(false)}
+									className={cn(
+										"rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-300",
+										isSage
+											? "text-white/80 hover:bg-white/10 hover:text-white"
 											: "text-white/70 hover:bg-white/10 hover:text-white",
-									pathname === l.href &&
-										(isDark
-											? "bg-sage-light/20 text-[#c3c2a6]"
-											: isLight
-												? "bg-sage/10 text-sage"
+										isActive &&
+											(isSage
+												? "bg-sage-light/20 text-[#c3c2a6]"
 												: "bg-white/10 text-white"),
-								)}
-							>
-								{l.label}
-							</Link>
-						))}
+									)}
+								>
+									{l.label}
+								</Link>
+							);
+						})}
 						<div
 							className={cn(
 								"mt-3 flex items-center gap-3 border-t pt-3 transition-colors duration-300",
-								isDark
-									? "border-white/10"
-									: isLight
-										? "border-cream-deep"
-										: "border-white/20",
+								isSage ? "border-white/10" : "border-white/20",
 							)}
 						>
 							<button
 								className={cn(
 									"inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300",
-									isDark
+									isSage
 										? "border-white/20 text-white hover:border-sage-light hover:text-[#c3c2a6]"
-										: isLight
-											? "border-sage/30 text-sage hover:border-sage hover:bg-sage hover:text-white"
-											: "border-white/40 text-white hover:bg-white hover:text-sage-dark",
+										: "border-white/40 text-white hover:bg-white hover:text-sage-dark",
 								)}
 							>
 								<Globe className="h-4 w-4" />

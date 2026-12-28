@@ -25,14 +25,14 @@ export default function LoginPage() {
     if (mode === "login") {
       const res = login(form.email, form.password);
       if (!res.ok) {
-        setError(res.error ?? "Terjadi kesalahan.");
+        setError(res.error ?? "Something went wrong.");
         return;
       }
       router.push(res.user?.role === "admin" ? "/admin" : "/dashboard");
     } else {
       const res = register(form.name, form.email, form.company, form.password);
       if (!res.ok) {
-        setError(res.error ?? "Terjadi kesalahan.");
+        setError(res.error ?? "Something went wrong.");
         return;
       }
       router.push("/dashboard");
@@ -85,14 +85,14 @@ export default function LoginPage() {
             <>
               <input
                 className={inputCls}
-                placeholder="Nama"
+                placeholder="Name"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 required
               />
               <input
                 className={inputCls}
-                placeholder="Nama Perusahaan"
+                placeholder="Company Name"
                 value={form.company}
                 onChange={(e) => setForm({ ...form, company: e.target.value })}
                 required
@@ -110,7 +110,7 @@ export default function LoginPage() {
           <input
             className={inputCls}
             type="password"
-            placeholder="Kata sandi"
+            placeholder="Password"
             value={form.password}
             onChange={(e) => setForm({ ...form, password: e.target.value })}
             required
@@ -119,12 +119,12 @@ export default function LoginPage() {
             <p className="text-sm font-medium text-red-500">{error}</p>
           ) : null}
           <button type="submit" className={btn.primary}>
-            {mode === "login" ? "Masuk" : "Daftar sebagai Buyer"}
+            {mode === "login" ? "Sign in" : "Register as Buyer"}
           </button>
         </form>
 
         <div className="mt-6 rounded-xl bg-cream p-4 text-xs leading-relaxed text-muted">
-          <p className="mb-1 font-bold text-sage">Akun demo:</p>
+          <p className="mb-1 font-bold text-sage">Demo accounts:</p>
           <p>
             Admin — <code>admin@deanacoffee.id</code> / <code>admin123</code>
           </p>

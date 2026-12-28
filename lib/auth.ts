@@ -24,7 +24,7 @@ export function useAuth() {
       (u) => u.email.toLowerCase() === email.toLowerCase()
     );
     if (!found || found.password !== password)
-      return { ok: false, error: "Email atau kata sandi salah." };
+      return { ok: false, error: "Incorrect email or password." };
     const { password: _pw, ...rest } = found;
     setUser(rest);
     localStorage.setItem(KEY, JSON.stringify(rest));
@@ -38,7 +38,7 @@ export function useAuth() {
     password: string
   ): { ok: boolean; error?: string } {
     if (demoUsers.some((u) => u.email.toLowerCase() === email.toLowerCase()))
-      return { ok: false, error: "Email sudah terdaftar." };
+      return { ok: false, error: "This email is already registered." };
     const newUser: User = {
       name,
       email,

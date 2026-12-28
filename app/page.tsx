@@ -2,34 +2,14 @@
 import HeroSlider from "../components/hero-slider";
 import Link from "next/link";
 import Image from "next/image";
-import {
-	ArrowRight,
-	CheckCircle2,
-	ChevronDown,
-	Coffee,
-	FileText,
-	Leaf,
-	MessageCircle,
-	Package,
-	ShieldCheck,
-	Truck,
-	MapPin,
-	Sprout,
-	Droplets,
-	BarChart3,
-	Star,
-} from "lucide-react";
-import {
-	blogPosts,
-	products,
-	testimonials,
-	harvestCalendar,
-	qcSteps,
-	complianceDocs,
-} from "../lib/data";
+import { ArrowRight, ChevronDown, Star } from "lucide-react";
+import { products, testimonials, complianceDocs } from "../lib/data";
 import { Badge, Reveal, SectionTitle, btn } from "../components/ui";
 import ProductCard from "../components/product-card";
-import BlogCard from "../components/blog-card";
+import FarmStoryboard from "../components/farm-storyboard";
+import QualityControl from "../components/quality-control";
+import ExportReadiness from "../components/export-readiness";
+import Products from "../components/products";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { waHref } from "../lib/wa";
@@ -39,13 +19,19 @@ export default function Home() {
 		<>
 			<HeroSlider />
 			<Marquee />
-			<FarmStory />
+			<div>
+				<FarmStoryboard />
+			</div>
 			<About />
-			<BestSellers />
-			<ProductsPreview />
-			<QualityControl />
-			<HarvestCalendarSection />
-			<ExportReadiness />
+			<div>
+				<Products />
+			</div>
+			<div>
+				<QualityControl />
+			</div>
+			<div>
+				<ExportReadiness />
+			</div>
 			<Testimonials />
 			<FAQ />
 			<SampleRequest />
@@ -58,11 +44,13 @@ function Marquee() {
 		"Single Origin",
 		"SCA 84+",
 		"Traceable",
-		"Direct Trade",
-		"FOB / CIF",
-		"GrainPro",
+		"EXW / FOB / CIF / DAP / CFR",
+		"Air / Sea Shipping",
+		"GrainPro / Jute Bag",
 		"LCL / FCL",
-		"100 kg MOQ",
+		"100 kg MOQ Specialty Arabica",
+		"1 kg MOQ Arabica Wild Luwak",
+		"1 ton MOQ Robusta",
 	];
 	return (
 		<div className="marquee-mask overflow-hidden border-y border-cream-deep bg-cream py-5">
@@ -88,8 +76,23 @@ function About() {
 	return (
 		<section
 			id="about"
-			className="min-h-screen flex flex-col justify-center mx-auto max-w-7xl px-6 py-24"
+			className="relative min-h-screen flex flex-col justify-center mx-auto max-w-7xl px-6 py-24"
 		>
+			{/* Parallax Background */}
+			<div
+				className="fixed inset-0 -z-10 opacity-40"
+				style={{
+					backgroundImage: "url('/images/home/about-bg.png')",
+					backgroundSize: "cover",
+					backgroundPosition: "center",
+					backgroundAttachment: "fixed",
+					backgroundRepeat: "no-repeat",
+				}}
+			/>
+			<div
+				className="fixed inset-0 -z-10 bg-cream/80"
+				style={{ backdropFilter: "blur(2px)" }}
+			/>
 			<div className="grid items-center gap-16 lg:grid-cols-2">
 				<Reveal>
 					<div className="relative aspect-6/5 overflow-hidden rounded-[2.5rem]">
@@ -106,7 +109,9 @@ function About() {
 					<SectionTitle
 						eyebrow="About Us"
 						title="PT Deana Kaia Nusantara"
-						sub="A licensed Indonesian specialty green coffee exporter. NIB registered, government-trained on wild Luwak handling, and committed to direct trade that benefits both roasters and farmers."
+						sub="A licensed coffee bean exporter from Indonesia registered with the NIB.  We specialize in Java Preanger Arabica, Gayo Arabica, and the rare Wild Luwak Gayo. Each carefully selected for distinctive character and traceable origin.
+
+"
 					/>
 					<div className="grid grid-cols-3 gap-4">
 						{(
@@ -130,7 +135,7 @@ function About() {
 					<div className="mt-8 flex flex-wrap gap-3">
 						{[
 							"NIB Licensed",
-							"Q-Grader Certified",
+							"Certificate of Origin (COO)",
 							"Single Origin",
 							"B2B Exporter",
 						].map((c) => (
@@ -174,7 +179,7 @@ function ProductsPreview() {
 		<section className="bg-cream min-h-screen flex flex-col justify-center py-10">
 			<div className="mx-auto max-w-7xl px-6">
 				<p className="mb-2 text-xs font-bold tracking-[0.25em] text-sage uppercase">
-					Full Catalog
+					Our Catalog
 				</p>
 				<h2 className="font-display text-3xl leading-tight sm:text-4xl">
 					Four origins, four stories
@@ -201,237 +206,48 @@ function ProductsPreview() {
 		</section>
 	);
 }
-function FarmStory() {
-	const items = [
-		{
-			icon: <img src="/icons/traceability.png" className="" alt="" />,
-			title: "Full Traceability",
-			desc: "Every bag tracked to its origin farm, washing station, and processing date. Transparency you can verify.",
-		},
-		{
-			icon: <img src="/icons/partnership.png" className="" alt="Partnership" />,
-			title: "Smallholder Partnerships",
-			desc: "140+ certified farmers across 4 origins. We build long-term relationships, not transactional trades.",
-		},
-		{
-			icon: <img src="/icons/luwak.png" className="" alt="Luwak" />,
-			title: "Ethical Wild Luwak",
-			desc: "Government-trained collectors following strict ethical protocols — no caging, only natural foraging.",
-		},
-		{
-			icon: (
-				<img
-					src="/icons/consistent.png"
-					className=""
-					alt="Consistent Quality"
-				/>
-			),
-			title: "Consistent Quality",
-			desc: "In-house Q-Grader cupping every lot. SCA scores 84+. Moisture controlled to 10.5–12% before packing.",
-		},
-	];
-	return (
-		<section className="min-h-screen flex flex-col justify-center mx-auto max-w-7xl px-6 py-24">
-			<SectionTitle
-				eyebrow="Our Story"
-				title="From farm to your cup"
-				sub="We work directly with smallholder cooperatives in West Java, Aceh, and Central Java. Every bean carries a story you can trace back to the tree."
-			/>
-			<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-				{items.map((it, i) => (
-					<Reveal key={it.title} delay={i * 0.08}>
-						<div className="h-full p-6 text-center">
-							<div className="mb-4 inline-flex h-20 w-20 items-center justify-center   ">
-								{it.icon}
-							</div>
-							<h3 className="font-display text-lg font-bold text-[#596B58]">
-								{it.title}
-							</h3>
-							<p className="mt-2 text-sm leading-relaxed text-muted">
-								{it.desc}
-							</p>
-						</div>
-					</Reveal>
-				))}
-			</div>
-		</section>
-	);
-}
-function QualityControl() {
-	const steps = [
-		{
-			title: "Controlled Fermentation",
-			desc: "Duration monitored for 24-72 hours depending on process. Temperature and pH tracked continuously to ensure consistency and prevent over-fermentation.",
-			img: "/icons/ferment.png",
-		},
-		{
-			title: "Raised Bed Drying",
-			desc: "Cherry or parchment dried on raised African beds under controlled shade. Turned every 30 minutes for even moisture reduction to 10.5-12%.",
-			img: "/icons/sun.png",
-		},
-		{
-			title: "In-House Cupping",
-			desc: "Every lot is cupped by our Q-Grader before approval. We measure moisture with a calibrated meter and check water activity for stability.",
-			img: "/icons/cupping.png",
-		},
-		{
-			title: "GrainPro Packing",
-			desc: "Green beans are packed in GrainPro or Ecotact liners inside jute bags, sealed to protect against moisture, taint, and quality loss during ocean freight.",
-			img: "/icons/packing.png",
-		},
-	];
 
-	return (
-		<section
-			id="qc-section"
-			className="bg-sage-dark min-h-screen flex flex-col justify-center items-center text-[#e8e6df]"
-		>
-			<div className="mx-auto max-w-7xl px-6 w-full">
-				<p className="mb-2 text-center text-xs font-bold tracking-[0.25em] uppercase text-[#e8e6df]/70">
-					QUALITY CONTROL
-				</p>
-				<h2 className="text-center font-display text-4xl font-semibold leading-tight text-[#e8e6df]">
-					From fermentation to shipping
-				</h2>
-				<p className="mx-auto mt-1 max-w-2xl text-center text-sm leading-relaxed text-[#e8e6df]/60">
-					Four controlled stages ensure every bag meets specialty-grade
-					standards before it leaves our facility.
-				</p>
-
-				{/* Timeline */}
-				<div className="mt-10 flex items-start justify-between gap-3 lg:gap-10 lg:px-4">
-					{steps.map((step, i) => (
-						<div
-							key={step.title}
-							className="flex flex-col items-center text-center flex-1 min-w-35"
-						>
-							{/* Icon circle */}
-							<div className="relative z-10 mb-3 flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-[#c3c2a6]/60 bg-[#e8e6df]/10 shadow-lg lg:h-20 lg:w-20">
-								<Image
-									src={step.img}
-									alt={step.title}
-									width={28}
-									height={28}
-									className="h-12 w-12"
-								/>
-							</div>
-							<span className="mb-1.5 text-[10px] font-bold uppercase tracking-widest text-[#c3c2a6]">
-								Step {String(i + 1).padStart(2, "0")}
-							</span>
-							<h3 className="mb-1.5 text-lg font-semibold text-[#e8e6df]">
-								{step.title}
-							</h3>
-							<p className="text-sm leading-relaxed text-[#e8e6df]/65 ">
-								{step.desc}
-							</p>
-						</div>
-					))}
-				</div>
-			</div>
-		</section>
-	);
-}
-
-function HarvestCalendarSection() {
-	return (
-		<section className="bg-cream py-24">
-			<div className="mx-auto max-w-7xl px-6">
-				<SectionTitle
-					eyebrow="Harvest Calendar"
-					title="Plan your procurement cycle"
-					sub="Each origin has a main crop and fly crop window. We recommend locking in contracts before the main season for best availability."
-				/>
-				<div className="overflow-hidden rounded-2xl border border-cream-deep">
-					<div className="grid grid-cols-4 gap-0 border-b border-cream-deep bg-background">
-						<div className="border-r border-cream-deep px-6 py-4 text-sm font-bold text-muted">
-							Origin
-						</div>
-						<div className="border-r border-cream-deep px-6 py-4 text-sm font-bold text-sage">
-							Main Crop
-						</div>
-						<div className="border-r border-cream-deep px-6 py-4 text-sm font-bold text-sage">
-							Fly Crop
-						</div>
-						<div className="px-6 py-4 text-sm font-bold text-muted">
-							Best For
-						</div>
-					</div>
-					{harvestCalendar.map((h, i) => (
-						<div
-							key={h.region}
-							className="grid grid-cols-4 gap-0 border-b border-cream-deep last:border-b-0 bg-background"
-						>
-							<div className="border-r border-cream-deep px-6 py-4 text-sm font-medium">
-								{h.region}
-							</div>
-							<div className="border-r border-cream-deep px-6 py-4 text-sm text-sage">
-								{h.mainCrop}
-							</div>
-							<div className="border-r border-cream-deep px-6 py-4 text-sm text-muted">
-								{h.flyCrop}
-							</div>
-							<div className="px-6 py-4 text-sm text-muted">
-								{i === 0
-									? "Washed & semi-wash profiles"
-									: i === 1
-										? "Full-wash, honey, natural"
-										: i === 2
-											? "Rare wild-luwak lots"
-											: "Espresso blending"}
-							</div>
-						</div>
-					))}
-				</div>
-				<p className="mt-6 text-center text-sm text-muted">
-					LCL shipments from 100 kg · FCL containers up to 19 MT · FOB or CIF
-					terms
-				</p>
-			</div>
-		</section>
-	);
-}
-function ExportReadiness() {
-	return (
-		<section className="min-h-screen flex flex-col justify-center mx-auto max-w-7xl px-6 py-24">
-			<SectionTitle
-				eyebrow="Export Readiness"
-				title="Everything your customs needs"
-				sub="We handle documentation so your shipment clears without delays."
-			/>
-			<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-				{complianceDocs.map((d, i) => (
-					<Reveal key={d.name} delay={i * 0.06}>
-						<div className="flex gap-4 rounded-2xl border border-cream-deep bg-background p-8 min-h-40">
-							<div>
-								<h3 className="text-base font-bold text-sage">{d.name}</h3>
-								<p className="mt-1 text-sm leading-relaxed text-muted">
-									{d.desc}
-								</p>
-							</div>
-						</div>
-					</Reveal>
-				))}
-			</div>
-		</section>
-	);
-}
 function FAQ() {
 	const faqs = [
 		{
+			q: "Which Indonesian green coffees do you offer?",
+			a: "We offer Java Preanger Arabica, Aceh Gayo Arabica, Wild Luwak Gayo Arabica and Temanggung Robusta.",
+		},
+		{
+			q: "Where does your coffee come from?",
+			a: "Our coffee comes from the Preanger highlands of West Java, Aceh Gayo in Sumatra and Temanggung in Central Java.",
+		},
+		{
+			q: "Which processing methods are available?",
+			a: "Options include natural, honey, semi-washed and fully washed. Availability varies by origin and lot, so please ask us about the coffee you want.",
+		},
+		{
+			q: "Can I request a sample before ordering?",
+			a: "Yes. Send us your preferred origin, process and destination country, and we will confirm availability, sample size and shipping cost.",
+		},
+		{
 			q: "What is your MOQ for the first order?",
-			a: "MOQ starts at 100 kg for Arabica lots and 1 MT for Robusta Temanggung. We also offer 200–500 g green samples via DHL/FedEx for quality evaluation before commitment.",
+			a: "MOQ depends on the origin, process and shipping method. Tell us the volume you need and we will confirm the options in our quotation.",
 		},
 		{
-			q: "What payment and shipping terms do you support?",
-			a: "We offer FOB and CIF to major Indonesian ports. Payment is via T/T after QC approval and sampling. Long-term partners can negotiate open-account terms.",
+			q: "How can I trace the coffee's origin?",
+			a: "We work closely with local farmers and keep origin information from farm to shipment. Ask us for the details of the lot you are considering.",
 		},
 		{
-			q: "Do you provide traceability documents per batch?",
-			a: "Yes. Every shipment includes a lot-specific cupping report, moisture reading, phytosanitary certificate, certificate of origin, and farm-level traceability records.",
+			q: "Which shipping terms do you offer?",
+			a: "We discuss FOB and CIF terms, with LCL or FCL shipments depending on your volume and destination.",
 		},
 		{
-			q: "How do I request green coffee samples?",
-			a: "Fill out the sample request form below or reach us on WhatsApp. Samples ship within 3–5 working days via DHL or FedEx — we cover the coffee cost; shipping is billed at cost.",
+			q: "Which export documents can you provide?",
+			a: "Typically a commercial invoice, packing list, bill of lading, certificate of origin and phytosanitary certificate. Requirements vary by destination, so we confirm them before shipment.",
+		},
+		{
+			q: "How is your Wild Luwak coffee collected?",
+			a: "It is sourced in Sumatra from natural forests, without caging or harming animals. Contact us for lot details and availability.",
+		},
+		{
+			q: "How do I get a quotation?",
+			a: "Email info@deanacoffee.com or use our inquiry form with your preferred coffee, volume, destination port and timeline.",
 		},
 	];
 	return (
@@ -603,7 +419,7 @@ function SampleRequest() {
 						</h2>
 						<p className="mx-auto mt-4 max-w-xl text-base text-cream/80">
 							Request 200–500 g green samples from any lot. Ship worldwide via
-							DHL or FedEx within 3–5 working days. No obligation — just great
+							DHL or FedEx within 3–5 working days. No obligation, just great
 							coffee in your cup.
 						</p>
 						<div className="mt-8 flex flex-wrap justify-center gap-4">

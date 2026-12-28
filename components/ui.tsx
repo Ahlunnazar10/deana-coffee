@@ -28,14 +28,16 @@ export function SectionTitle({
 	sub?: string;
 }) {
 	return (
-		<div className="mx-auto mb-12 max-w-4xl text-center">
+		<div className="mx-auto mb-5 max-w-4xl text-center">
 			<p className="mb-3 text-xs font-bold tracking-[0.25em] text-sage uppercase">
 				{eyebrow}
 			</p>
 			<h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">
 				{title}
 			</h2>
-			{sub ? <p className="mt-4 text-lg text-muted">{sub}</p> : null}
+			{sub ? (
+				<p className="mt-4 text-base text-muted text-justify">{sub}</p>
+			) : null}
 		</div>
 	);
 }

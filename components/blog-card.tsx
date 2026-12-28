@@ -44,7 +44,7 @@ export default function BlogCard({
             {post.content.replace(/<[^>]+>/g, "").slice(0, 140)}…
           </p>
           <span className="mt-4 flex items-center gap-1 text-sm font-medium text-sage">
-            Baca artikel <ArrowRight className="h-4 w-4" />
+            Read article <ArrowRight className="h-4 w-4" />
           </span>
         </div>
       </Link>

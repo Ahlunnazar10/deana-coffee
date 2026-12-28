@@ -31,6 +31,7 @@
 	--color-foreground: var(--foreground);
 	--color-sage: var(--sage);
 	--color-sage-dark: var(--sage-dark);
+	--color-sage-light: var(--sage-light);
 	--color-cream: var(--cream);
 	--color-cream-deep: var(--cream-deep);
 	--color-muted: var(--muted);

@@ -36,7 +36,7 @@ export default function DashboardPage() {
   }, [checked, user, router]);
 
   if (!ready || !user)
-    return <div className="py-40 text-center text-muted">Memuat…</div>;
+    return <div className="py-40 text-center text-muted">Loading…</div>;
 
   const myInquiries = inquiries.filter(
     (i) => i.guestEmail.toLowerCase() === user.email.toLowerCase()
@@ -50,9 +50,9 @@ export default function DashboardPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Portal Buyer"
-        title={user.verified ? "Selamat datang kembali" : "Akun Anda"}
-        sub="Pantau status inquiry dan kelola profil perusahaan Anda."
+        eyebrow="Buyer Portal"
+        title={user.verified ? "Welcome back" : "Your Account"}
+        sub="Track your inquiry status and manage your company profile."
       />
       <div className="mx-auto max-w-6xl px-6 py-12">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
@@ -65,7 +65,7 @@ export default function DashboardPage() {
                 {user.name}
                 {user.verified ? (
                   <span className="flex items-center gap-1 rounded-full bg-sage/15 px-2.5 py-0.5 text-xs font-semibold text-sage">
-                    <ShieldCheck className="h-3.5 w-3.5" /> Terverifikasi
+                    <ShieldCheck className="h-3.5 w-3.5" /> Verified
                   </span>
                 ) : null}
               </p>
@@ -81,16 +81,16 @@ export default function DashboardPage() {
             }}
             className={btn.ghost}
           >
-            <LogOut className="h-4 w-4" /> Keluar
+            <LogOut className="h-4 w-4" /> Log out
           </button>
         </div>
 
         <div className="mb-10 grid gap-4 sm:grid-cols-3">
           {(
             [
-              ["new", counts.new, Clock, "Menunggu Review"],
-              ["reviewed", counts.reviewed, CheckCircle2, "Sedang Diproses"],
-              ["closed", counts.closed, Package, "Selesai / Closed"],
+              ["new", counts.new, Clock, "Awaiting Review"],
+              ["reviewed", counts.reviewed, CheckCircle2, "In Progress"],
+              ["closed", counts.closed, Package, "Completed / Closed"],
             ] as const
           ).map(([key, n, Icon, label]) => (
             <div
@@ -106,14 +106,14 @@ export default function DashboardPage() {
           ))}
         </div>
 
-        <h2 className="mb-5 font-display text-2xl">Riwayat Inquiry</h2>
+        <h2 className="mb-5 font-display text-2xl">Inquiry History</h2>
         {myInquiries.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-cream-deep p-12 text-center">
             <p className="mb-4 text-muted">
-              Belum ada inquiry pada akun ini.
+              No inquiries on this account yet.
             </p>
             <Link href="/inquiry" className={btn.primary}>
-              Buat Inquiry Pertama
+              Create Your First Inquiry
             </Link>
           </div>
         ) : (

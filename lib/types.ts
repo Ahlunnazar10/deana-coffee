@@ -5,8 +5,8 @@ export type Product = {
   slug: string;
   category: "Arabica" | "Robusta";
   origin: string;
-  priceUsdPerKg: number;
   description: string;
+  originStory: string;
   specifications: SpecRow[];
   images: string[];
   videoUrl: string;
@@ -18,7 +18,7 @@ export type BlogPost = {
   slug: string;
   content: string;
   coverImage: string;
-  category: "Tinjauan Pasar" | "Teknik Roasting" | "Cerita Petani";
+  category: "Market Review" | "Roasting Techniques" | "Farmer Stories";
   author: string;
   publishedAt: string;
 };

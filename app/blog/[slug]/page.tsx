@@ -6,6 +6,7 @@ import { ArrowLeft, Calendar, User } from "lucide-react";
 import { blogPosts } from "../../../lib/data";
 import { Badge, Reveal } from "../../../components/ui";
 import BlogCard from "../../../components/blog-card";
+import { BlogParallaxWrapper } from "../../../components/blog-parallax-wrapper";
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
@@ -20,13 +21,14 @@ function PostContent({ slug }: { slug: string }) {
     .slice(0, 2);
 
   return (
-    <article>
+    <BlogParallaxWrapper>
+      <article>
       <section className="mx-auto max-w-3xl px-6 pt-12">
         <Link
           href="/blog"
           className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-sage"
         >
-          <ArrowLeft className="h-4 w-4" /> Semua artikel
+          <ArrowLeft className="h-4 w-4" /> All articles
         </Link>
 
         <Reveal>
@@ -66,7 +68,7 @@ function PostContent({ slug }: { slug: string }) {
 
       {related.length ? (
         <section className="mx-auto max-w-7xl px-6 pb-24">
-          <h2 className="mb-6 font-display text-3xl">Baca juga</h2>
+          <h2 className="mb-6 font-display text-3xl">You may also like</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {related.map((p, i) => (
               <BlogCard key={p.slug} post={p} index={i} />
@@ -74,7 +76,8 @@ function PostContent({ slug }: { slug: string }) {
           </div>
         </section>
       ) : null}
-    </article>
+      </article>
+    </BlogParallaxWrapper>
   );
 }
 
@@ -83,7 +86,7 @@ export default async function BlogPost({
 }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   return (
-    <Suspense fallback={<div className="py-40 text-center text-muted">Memuat…</div>}>
+    <Suspense fallback={<div className="py-40 text-center text-muted">Loading…</div>}>
       <PostContent slug={slug} />
     </Suspense>
   );

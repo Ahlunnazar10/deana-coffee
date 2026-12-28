@@ -27,7 +27,7 @@ export default function AdminDashboard() {
   }, [checked, user, router]);
 
   if (!ready || !user)
-    return <div className="py-40 text-center text-muted">Memuat…</div>;
+    return <div className="py-40 text-center text-muted">Loading…</div>;
 
   const newCount = inquiries.filter((i) => i.status === "new").length;
   const byProduct = products.map((p) => ({
@@ -37,10 +37,10 @@ export default function AdminDashboard() {
   const top = byProduct.sort((a, b) => b.n - a.n)[0];
 
   const stats = [
-    { label: "Total Inquiry", value: inquiries.length, icon: Inbox, href: "/admin/inquiries" },
-    { label: "Inquiry Baru", value: newCount, icon: TrendingUp, href: "/admin/inquiries" },
+    { label: "Total Inquiries", value: inquiries.length, icon: Inbox, href: "/admin/inquiries" },
+    { label: "New Inquiries", value: newCount, icon: TrendingUp, href: "/admin/inquiries" },
     {
-      label: "Produk Teratas",
+      label: "Top Product",
       value: top && top.n > 0 ? top.product.name : "—",
       icon: Package,
       href: "/admin/products",
@@ -53,7 +53,7 @@ export default function AdminDashboard() {
       <PageHeader
         eyebrow="Admin"
         title="Dashboard"
-        sub="Ringkasan aktivitas bisnis Deana Coffee."
+        sub="Overview of Deana Coffee business activity."
       />
       <div className="mx-auto max-w-6xl px-6 py-12">
         <div className="grid gap-4 sm:grid-cols-3">
@@ -81,7 +81,7 @@ export default function AdminDashboard() {
           ))}
         </div>
 
-        <h2 className="mb-5 mt-12 font-display text-2xl">Inquiry Terbaru</h2>
+        <h2 className="mb-5 mt-12 font-display text-2xl">Recent Inquiries</h2>
         <div className="flex flex-col gap-3">
           {inquiries.slice(0, 5).map((i) => (
             <div

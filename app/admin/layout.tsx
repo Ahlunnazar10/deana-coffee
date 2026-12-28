@@ -13,8 +13,8 @@ import { cn } from "../../components/ui";
 
 const tabs = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
-  { label: "Produk", href: "/admin/products", icon: Package },
-  { label: "Inquiry", href: "/admin/inquiries", icon: Inbox },
+  { label: "Products", href: "/admin/products", icon: Package },
+  { label: "Inquiries", href: "/admin/inquiries", icon: Inbox },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -25,12 +25,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return (
       <div className="flex min-h-svh items-center justify-center pt-18">
         <div className="text-center">
-          <p className="mb-4 text-lg text-muted">Area khusus admin.</p>
+          <p className="mb-4 text-lg text-muted">Admin-only area.</p>
           <Link
             href="/login"
             className="rounded-full bg-sage px-6 py-3 text-sm font-semibold text-white"
           >
-            Login sebagai Admin
+            Log in as Admin
           </Link>
         </div>
       </div>
@@ -70,7 +70,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             }}
             className="mt-4 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:text-red-500"
           >
-            <LogOut className="h-4 w-4" /> Keluar
+            <LogOut className="h-4 w-4" /> Log out
           </button>
         </div>
       </aside>
